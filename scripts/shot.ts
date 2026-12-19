@@ -1,6 +1,6 @@
 // `bun scripts/shot.ts [--og] [--port 4101]`: screenshots of the page (desktop full page, phone full page)
-// into shots/, from its own dev server. --og also renders the 1200x630 share card → public/og.png:
-// the top of the page (header, intro, the first row of covers; the featured card hidden), which index.html names by its production URL.
+// into shots/, from its own dev server, and whether every card fits above the fold at common desktop sizes. --og also renders the 1200x630 share card → public/og.png:
+// the top of the page (header, intro, both rows of covers), which index.html names by its production URL.
 import { chromium } from "playwright-core";
 
 const argv = process.argv.slice(2);
@@ -21,10 +21,18 @@ try {
     console.log(`shots/${name}.png`);
     await page.close();
   }
-  if (argv.includes("--og")) {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  // Every card should sit above the fold on common desktop screens.
+  for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080]] as const) {
+    const page = await browser.newPage({ viewport: { width, height } });
     await page.goto(base, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: ".game--featured, .header-link { display: none !important; } .intro { padding-block: 44px 34px; }" });
+    const bottom = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".game-link")].map((e) => e.getBoundingClientRect().bottom)));
+    console.log(`fold ${width}x${height}: last card ends at ${Math.round(bottom)}px ${bottom <= height ? "✓" : `✗ (${Math.round(bottom - height)}px below)`}`);
+    await page.close();
+  }
+  if (argv.includes("--og")) {
+    const page = await browser.newPage({ viewport: { width: 1600, height: 840 }, deviceScaleFactor: 0.75 });
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.addStyleTag({ content: ".header-link { display: none !important; }" });
     await page.waitForTimeout(600);
     await page.screenshot({ path: "public/og.png" });
     console.log("public/og.png");
