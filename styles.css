@@ -56,7 +56,7 @@ h1 span { color: var(--lime); }
 .game { --accent: #f0ca95; --surface: #251e19; min-width: 0; }
 .game--dig { --accent: #ffbc7b; --surface: #252018; }
 .game--down { --accent: #f2ce9f; --surface: #25211d; }
-.game--rts { --accent: #cbdf91; --surface: #20251a; }
+.game--quest { --accent: #cbdf91; --surface: #20251a; }
 .game--terraform { --accent: #f5acf2; --surface: #261f2a; }
 .game--thrust { --accent: #a5e9f5; --surface: #1b232b; }
 .game--twelve { --accent: #bdc9ff; --surface: #202131; }
