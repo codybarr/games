@@ -1,0 +1,6 @@
+[daemons.site]
+run = "bun --hot server.ts"
+retry = 0
+ready_http = "http://localhost:4100/"
+port = 4100
+expected_port = [4100]

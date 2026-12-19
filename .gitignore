@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# alchemy deploy state (local state store, see alchemy.run.ts)
+.alchemy/
+.claude/worktrees/
+
+# screenshots (scripts/shot.ts)
+shots/

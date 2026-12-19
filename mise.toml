@@ -1,0 +1,35 @@
+[tools]
+pitchfork = "2.36.0"
+
+[tasks.start]
+description = "Start the dev server in the background via pitchfork (http://localhost:4100, also on the LAN)"
+run = "pitchfork start site"
+
+[tasks.stop]
+description = "Stop the background dev server"
+run = "pitchfork stop site"
+
+[tasks.status]
+description = "Show whether the dev server is running and every URL it serves (localhost and LAN)"
+run = "bun scripts/status.ts"
+
+[tasks.build]
+description = "Production build into dist/ (--serve to look at it on :4173)"
+run = "bun scripts/build.ts"
+
+[tasks.typecheck]
+description = "Type-check the scripts (tsc --noEmit)"
+run = "bunx tsc --noEmit"
+
+[tasks.shot]
+description = "Screenshot the page at desktop and phone widths into shots/ (own server; --og also renders the share card public/og.png)"
+run = "bun scripts/shot.ts"
+
+[tasks.deploy]
+description = "Build dist/ and deploy it to Cloudflare with Alchemy (stage prod → https://games.codybarr.dev; shows the plan and asks first)"
+usage = '''
+flag "-s --stage <stage>" default="prod" help="Alchemy stage: prod, or e.g. live_$USER for a personal preview Worker"
+flag "-y --yes" help="Deploy without asking to confirm the plan"
+flag "--dry-run" help="Show the plan only, change nothing"
+'''
+run = 'bunx alchemy deploy --stage "$usage_stage" ${usage_yes:+--yes} ${usage_dry_run:+--dry-run}'

@@ -1,0 +1,24 @@
+{
+  "name": "games-codybarr-dev",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot server.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "build": "bun scripts/build.ts",
+    "preview": "bun scripts/build.ts --serve",
+    "deploy": "alchemy deploy",
+    "deploy:prod": "alchemy deploy --stage prod",
+    "destroy": "alchemy destroy"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@effect/platform-bun": "~4.2.0",
+    "@effect/platform-node": "~4.2.0",
+    "@types/bun": "latest",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "~4.2.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5"
+  }
+}
