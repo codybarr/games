@@ -3,142 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eight indie browser games by Cody Barr, from dungeon crawls and survival sandboxes to fantasy strategy.">
-  <meta name="theme-color" content="#151715">
+  <meta name="description" content="Nine indie browser games by Cody Barr, from deckbuilders and dungeon crawls to survival sandboxes and fantasy strategy.">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Game Library — Cody Barr</title>
   <link rel="canonical" href="https://games.codybarr.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Game Library — Cody Barr">
-  <meta property="og:description" content="Eight indie browser games, from dungeon crawls and survival sandboxes to fantasy strategy.">
+  <meta property="og:description" content="Nine indie browser games, from deckbuilders and dungeon crawls to survival sandboxes and fantasy strategy.">
   <meta property="og:url" content="https://games.codybarr.dev/">
   <meta property="og:image" content="https://games.codybarr.dev/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Inline so the bundler leaves the URLs alone (it would base64 them into styles.css); files in public/fonts.
+       Archivo (variable width + weight) and JetBrains Mono, latin subsets, SIL Open Font License 1.1 */
+    @font-face { font-family: Archivo; src: url("/fonts/archivo-latin.woff2") format("woff2"); font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+  </style>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./">
-        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.5"/><path d="m10 8 6 4-6 4V8Z" fill="currentColor"/></svg></span>
-        <span>Cody Barr<span class="wordmark-divider" aria-hidden="true">/</span><span class="wordmark-section">Games</span></span>
-      </a>
-      <a class="header-link mono" href="#games">Browse games <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
-
-  <main class="shell">
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow mono"><span aria-hidden="true"></span> The browser collection</p>
-      <div class="intro-row">
-        <h1 id="page-title">Game Library<span>.</span></h1>
-        <p>Indie games by Cody Barr. Dig underground, pilot a jet-mech, or lose yourself in a dungeon. All playable in your browser.</p>
+<body style="--accent: #7df5a6">
+  <div class="backdrop" aria-hidden="true">
+    <img class="on" src="assets/covers/breach.webp" alt="">
+    <img src="assets/covers/gunner.webp" alt="" loading="lazy">
+    <img src="assets/covers/echoes.webp" alt="" loading="lazy">
+    <img src="assets/covers/thrust.webp" alt="" loading="lazy">
+    <img src="assets/covers/down.webp" alt="" loading="lazy">
+    <img src="assets/covers/twelve.webp" alt="" loading="lazy">
+    <img src="assets/covers/terraform.webp" alt="" loading="lazy">
+    <img src="assets/covers/dig.webp" alt="" loading="lazy">
+    <img src="assets/covers/quest.webp" alt="" loading="lazy">
+  </div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="page">
+    <header><h1><b>Cody Barr</b> / Games</h1><span aria-hidden="true">Select a game <span class="blink">_</span></span></header>
+    <nav aria-label="Games">
+      <ol class="menu">
+        <li class="item on" style="--accent-i: #7df5a6">
+          <a href="https://breach.codybarr.dev/" data-genre="Deckbuilder" data-platform="Desktop + mobile" data-blurb="A 1v1 cyberpunk deckbuilder. Solo against the AI, LAN, or online." aria-describedby="breach-plat">
+            <img class="thumb" src="assets/covers/breach.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">01</span>
+            <span class="title" aria-label="Breach.exe">Breach</span>
+            <span class="tag mobile" id="breach-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.2"/><path d="M7 12.2h2"/></svg>Desktop + mobile</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #ffc94a">
+          <a href="https://gunner.codybarr.dev/" data-genre="Horde Rogue-lite" data-platform="Desktop only" data-blurb="One gun, rebuilt every run. Bolt on parts and hold off hundreds at once." aria-describedby="gunner-plat">
+            <img class="thumb" src="assets/covers/gunner.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">02</span>
+            <span class="title" aria-label="Brass &amp; Soot">Brass &amp; Soot</span>
+            <span class="tag" id="gunner-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #f0ca95">
+          <a href="https://echoes.codybarr.dev/" data-genre="Action RPG" data-platform="Desktop only" data-blurb="Sword, bow, and sorcery in a ruined, hand-inked world." aria-describedby="echoes-plat">
+            <img class="thumb" src="assets/covers/echoes.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">03</span>
+            <span class="title" aria-label="Echoes">Echoes</span>
+            <span class="tag" id="echoes-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #a5e9f5">
+          <a href="https://thrust.codybarr.dev/" data-genre="Action Shooter" data-platform="Desktop only" data-blurb="Pilot a jet-mech through an alien jungle and bring the shards home." aria-describedby="thrust-plat">
+            <img class="thumb" src="assets/covers/thrust.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">04</span>
+            <span class="title" aria-label="Thrust">Thrust</span>
+            <span class="tag" id="thrust-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #f2ce9f">
+          <a href="https://down.codybarr.dev/" data-genre="Dungeon Crawler" data-platform="Desktop only" data-blurb="One hero, a hundred floors. A turn-based crawl in pen and wash." aria-describedby="down-plat">
+            <img class="thumb" src="assets/covers/down.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">05</span>
+            <span class="title" aria-label="Down">Down</span>
+            <span class="tag" id="down-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #bdc9ff">
+          <a href="https://twelve.codybarr.dev/" data-genre="Metroidvania" data-platform="Desktop only" data-blurb="Forge 144 powers and restart the clock that stopped at midnight." aria-describedby="twelve-plat">
+            <img class="thumb" src="assets/covers/twelve.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">06</span>
+            <span class="title" aria-label="Twelve">Twelve</span>
+            <span class="tag" id="twelve-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #f5acf2">
+          <a href="https://terraform.codybarr.dev/" data-genre="Survival Craft" data-platform="Desktop only" data-blurb="Mine, craft, and heal a shattered planet one chunk at a time." aria-describedby="terraform-plat">
+            <img class="thumb" src="assets/covers/terraform.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">07</span>
+            <span class="title" aria-label="Terraform">Terraform</span>
+            <span class="tag" id="terraform-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #ffbc7b">
+          <a href="https://dig.codybarr.dev/" data-genre="2D Sandbox" data-platform="Desktop only" data-blurb="Mine, craft, and build in a forest with something lurking beneath it." aria-describedby="dig-plat">
+            <img class="thumb" src="assets/covers/dig.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">08</span>
+            <span class="title" aria-label="Dig">Dig</span>
+            <span class="tag" id="dig-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #cbdf91">
+          <a href="https://quest.codybarr.dev/" data-genre="Fantasy RTS" data-platform="Desktop only" data-blurb="Build a base, channel crystals, and take the quests before your rival." aria-describedby="quest-plat">
+            <img class="thumb" src="assets/covers/quest.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">09</span>
+            <span class="title" aria-label="Quest">Quest</span>
+            <span class="tag" id="quest-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>Desktop only</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+    <section class="stage" aria-label="Selected game" aria-live="polite">
+      <div class="frame">
+        <img class="on" src="assets/covers/breach.webp" width="1200" height="630" alt="" fetchpriority="high">
+        <img src="assets/covers/gunner.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/echoes.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/thrust.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/down.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/twelve.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/terraform.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/dig.webp" width="1200" height="630" alt="" loading="lazy">
+        <img src="assets/covers/quest.webp" width="1200" height="630" alt="" loading="lazy">
+      </div>
+      <div class="caption">
+        <span class="genre">Deckbuilder · Desktop + mobile</span>
+        <a class="press" href="https://breach.codybarr.dev/" tabindex="-1">Play <kbd>Enter</kbd></a>
+        <p>A 1v1 cyberpunk deckbuilder. Solo against the AI, LAN, or online.</p>
       </div>
     </section>
-
-    <section id="games" aria-labelledby="games-title">
-      <div class="section-bar mono">
-        <h2 id="games-title">All games</h2>
-        <span class="count"><span aria-hidden="true"></span> 08 playable</span>
-      </div>
-      <ul class="game-grid">
-        <li class="game game--breach">
-          <a class="game-link" href="https://breach.codybarr.dev/" aria-labelledby="breach-title" aria-describedby="breach-genre breach-platform">
-            <div class="game-art"><img src="assets/covers/breach.webp" width="1200" height="630" alt="" fetchpriority="high"></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="breach-genre">Deckbuilder</span><span id="breach-platform" class="platform platform--mobile"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.2"/><path d="M7 12.2h2"/></svg><span class="platform-text">Desktop + mobile</span></span></div>
-              <h3 id="breach-title">Breach.exe</h3>
-              <p>A 1v1 cyberpunk deckbuilder. Solo against the AI, LAN, or online.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--echoes">
-          <a class="game-link" href="https://echoes.codybarr.dev/" aria-labelledby="echoes-title" aria-describedby="echoes-genre echoes-platform">
-            <div class="game-art"><img src="assets/covers/echoes.webp" width="1200" height="630" alt="" fetchpriority="high"></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="echoes-genre">Action RPG</span><span id="echoes-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="echoes-title">Echoes</h3>
-              <p>Sword, bow, and sorcery in a ruined, hand-inked world.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--thrust">
-          <a class="game-link" href="https://thrust.codybarr.dev/" aria-labelledby="thrust-title" aria-describedby="thrust-genre thrust-platform">
-            <div class="game-art"><img src="assets/covers/thrust.webp" width="1200" height="630" alt="" fetchpriority="high"></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="thrust-genre">Action Shooter</span><span id="thrust-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="thrust-title">Thrust</h3>
-              <p>Pilot a jet-mech through an alien jungle and bring the shards home.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--down">
-          <a class="game-link" href="https://down.codybarr.dev/" aria-labelledby="down-title" aria-describedby="down-genre down-platform">
-            <div class="game-art"><img src="assets/covers/down.webp" width="1200" height="630" alt="" fetchpriority="high"></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="down-genre">Dungeon Crawler</span><span id="down-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="down-title">Down</h3>
-              <p>One hero, a hundred floors. A turn-based crawl in pen and wash.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--twelve">
-          <a class="game-link" href="https://twelve.codybarr.dev/" aria-labelledby="twelve-title" aria-describedby="twelve-genre twelve-platform">
-            <div class="game-art"><img src="assets/covers/twelve.webp" width="1200" height="630" alt=""></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="twelve-genre">Metroidvania</span><span id="twelve-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="twelve-title">Twelve</h3>
-              <p>Forge 144 powers and restart the clock that stopped at midnight.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--terraform">
-          <a class="game-link" href="https://terraform.codybarr.dev/" aria-labelledby="terraform-title" aria-describedby="terraform-genre terraform-platform">
-            <div class="game-art"><img src="assets/covers/terraform.webp" width="1200" height="630" alt=""></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="terraform-genre">Survival Craft</span><span id="terraform-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="terraform-title">Terraform</h3>
-              <p>Mine, craft, and heal a shattered planet one chunk at a time.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--dig">
-          <a class="game-link" href="https://dig.codybarr.dev/" aria-labelledby="dig-title" aria-describedby="dig-genre dig-platform">
-            <div class="game-art"><img src="assets/covers/dig.webp" width="1200" height="630" alt=""></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="dig-genre">2D Sandbox</span><span id="dig-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="dig-title">Dig</h3>
-              <p>Mine, craft, and build in a forest with something lurking beneath it.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-        <li class="game game--quest">
-          <a class="game-link" href="https://quest.codybarr.dev/" aria-labelledby="quest-title" aria-describedby="quest-genre quest-platform">
-            <div class="game-art"><img src="assets/covers/quest.webp" width="1200" height="630" alt=""></div>
-            <div class="game-info">
-              <div class="game-labels mono"><span class="genre" id="quest-genre">Fantasy RTS</span><span id="quest-platform" class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span class="platform-text">Desktop</span></span></div>
-              <h3 id="quest-title">Quest</h3>
-              <p>Build a base, channel crystals, and take the quests before your rival.</p>
-              <span class="play-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="shell site-footer mono">
-    <p>Made by Cody Barr</p>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </footer>
+  </div>
+  <script type="module" src="src/main.ts"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ description = "Type-check the scripts (tsc --noEmit)"
 run = "bunx tsc --noEmit"
 
 [tasks.shot]
-description = "Screenshot the page (desktop, laptop, phone) into shots/ with a fold check (own server; --mocks adds the /mocks pages, --og re-renders public/og.png)"
+description = "Screenshot the page (desktop, laptop, phone) into shots/ with a fold check (own server; --og re-renders public/og.png)"
 run = "bun scripts/shot.ts"
 
 [tasks.deploy]

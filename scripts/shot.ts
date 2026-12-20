@@ -1,7 +1,6 @@
-// `bun scripts/shot.ts [--mocks] [--og] [--port 4101]`, from its own dev server:
+// `bun scripts/shot.ts [--og] [--port 4101]`, from its own dev server:
 //   shots/<page>-desktop.png (1440x900 viewport), <page>-laptop.png (1280x720), <page>-phone.png (390 wide, full page)
-//   and a fold check: does every game card sit above the fold at common desktop sizes?
-// Pages: the live page (`index`); --mocks adds /mocks/a, /mocks/b, /mocks/c.
+//   and a fold check: does every game in the menu sit above the fold at common desktop sizes?
 // --og also renders the 1200x630 share card → public/og.png (the live page at 1600x840, scaled down), which index.html
 // names by its production URL.
 import { chromium } from "playwright-core";
@@ -10,8 +9,8 @@ const argv = process.argv.slice(2);
 const PORT = argv.includes("--port") ? Number(argv[argv.indexOf("--port") + 1]) : 4101;
 const base = `http://localhost:${PORT}`;
 const pages: [string, string][] = [["index", "/"]];
-if (argv.includes("--mocks")) pages.push(["mock-a", "/mocks/a"], ["mock-b", "/mocks/b"], ["mock-c", "/mocks/c"]);
-const CARDS = ".game-link, .menu .item, .grid .entry, .wall .tile:not(.key)";
+const GAMES = 9; // cards every page must show
+const CARDS = ".menu .item";
 
 const server = Bun.spawn(["bun", "server.ts"], { env: { ...process.env, PORT: String(PORT) }, stdout: "ignore", stderr: "inherit" });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/usr/sbin/chromium" });
@@ -36,7 +35,7 @@ try {
         return { n: els.length, bottom: Math.max(...els.map((e) => e.getBoundingClientRect().bottom)) };
       }, CARDS);
       fold.push(r.bottom <= height ? `${width}x${height} ✓` : `${width}x${height} ✗ ${Math.round(r.bottom - height)}px below`);
-      if (r.n !== 8) fold.push(`(${r.n} cards!)`);
+      if (r.n !== GAMES) fold.push(`(${r.n} cards!)`);
       await page.close();
     }
     console.log(`${name.padEnd(7)} shots/${name}-*.png  fold: ${fold.join("  ")}`);
@@ -44,7 +43,6 @@ try {
   if (argv.includes("--og")) {
     const page = await browser.newPage({ viewport: { width: 1600, height: 840 }, deviceScaleFactor: 0.75 });
     await page.goto(base, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: ".header-link { display: none !important; }" });
     await page.waitForTimeout(600);
     await page.screenshot({ path: "public/og.png" });
     console.log("public/og.png");

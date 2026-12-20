@@ -21,6 +21,10 @@ const HEADERS = `
 /static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# self-hosted fonts (public/fonts, not hashed: give a changed font a new name)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # the share card: link previews may keep it for a day
 /og.png
   Cache-Control: public, max-age=86400
@@ -42,7 +46,7 @@ export default Alchemy.Stack(
       outdir: "dist",
       // Alchemy creates the DNS record and certificate; the codybarr.dev zone is on the same account.
       domain: stage === "prod" ? "games.codybarr.dev" : undefined,
-      memo: { include: ["index.html", "styles.css", "assets/**", "public/**", "scripts/build.ts", "package.json", "bun.lock"] },
+      memo: { include: ["index.html", "styles.css", "src/**", "assets/**", "public/**", "scripts/build.ts", "package.json", "bun.lock"] },
       assets: {
         headers: HEADERS,
         htmlHandling: "auto-trailing-slash",
