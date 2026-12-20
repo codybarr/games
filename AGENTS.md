@@ -13,6 +13,7 @@ on :4100 (pitchfork daemon `site`).
 | `styles.css` | all styling; `@font-face` is inline in `index.html` instead (see below) |
 | `src/main.ts` | selection, cover swap, caption, keyboard; reads everything from the markup |
 | `assets/covers/<slug>.webp` | 1200x630 covers (usually the game's own share image) |
+| `assets/favicon.svg` | the menu in miniature (cursor on a bright line); `src/main.ts` recolours `#7df5a6` to the selected game's accent. `assets/apple-touch-icon.png` is the same at 180 px, square and borderless (iOS rounds it) |
 | `public/` | copied as is: `og.png` (share card), `fonts/` (Archivo, JetBrains Mono; SIL OFL) |
 
 - **Add a game:** in `index.html` add an `<li class="item">` to `.menu` (copy one: `--accent-i` colour, URL, `data-genre`,

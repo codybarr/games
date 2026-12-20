@@ -21,6 +21,15 @@ function select(i: number) {
   genre.textContent = `${a.dataset.genre} · ${a.dataset.platform}`;
   blurb.textContent = a.dataset.blurb ?? "";
   press.href = a.href;
+  tintFavicon(items[i]!.style.getPropertyValue("--accent-i").trim());
+}
+
+// The favicon is the menu in miniature; its selected line takes the selected game's colour.
+const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
+const iconSvg = fetch(icon.href).then((r) => r.text()).catch(() => null);
+async function tintFavicon(accent: string) {
+  const svg = await iconSvg;
+  if (svg && /^#[0-9a-f]{6}$/i.test(accent)) icon.href = `data:image/svg+xml,${encodeURIComponent(svg.replaceAll("#7df5a6", accent))}`;
 }
 
 links.forEach((a, i) => {
