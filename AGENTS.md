@@ -22,7 +22,8 @@ on :4100 (pitchfork daemon `site`).
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
   `class="tag mobile"`, both icons and `Desktop + mobile` (Breach, today).
 - **Above the fold:** on desktop the whole menu must fit the first screen. `mise run shot` prints a fold check at
-  1280x720 through 1920x1080; the title size scales with the viewport height (`.title` in `styles.css`).
+  1280x720 through 1920x1080; the title size scales with the viewport height and the menu width (`.title` in `styles.css`; the longest name,
+  TERRAFORM, sets the width bound). The same check hovers every game and fails if a selected title runs into its tag.
 - **Look at it:** `mise run shot` → `shots/index-{desktop,laptop,phone}.png`; `--og` re-renders `public/og.png`.
 - **Fonts:** self-hosted in `public/fonts/`, declared in an inline `<style>` because bun's CSS bundler would base64 them
   into `styles.css`. Give a changed font file a new name: `/fonts/*` is cached for a year.
