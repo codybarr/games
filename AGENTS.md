@@ -16,3 +16,5 @@ Stack: plain HTML/CSS, bundled by bun. `mise run start|stop|status|build|shot|de
 - **Look at it:** `mise run shot` → `shots/desktop.png`, `shots/phone.png`; `mise run shot --og` also re-renders `public/og.png`.
 - **Deploy:** `mise run deploy` (Alchemy, `alchemy.run.ts`): an assets-only Cloudflare Worker on games.codybarr.dev.
   Hashed files go under `/static/` and are cached forever; state is local in `.alchemy/`.
+- **Mocks:** `/mocks` (dev server only, never built or deployed) holds design explorations: `mocks/a|b|c.html`, each rendering
+  the game list from `src/games.ts`. `mise run shot --mocks` screenshots them and fold-checks them alongside the live page.

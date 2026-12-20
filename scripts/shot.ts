@@ -1,33 +1,45 @@
-// `bun scripts/shot.ts [--og] [--port 4101]`: screenshots of the page (desktop full page, phone full page)
-// into shots/, from its own dev server, and whether every card fits above the fold at common desktop sizes. --og also renders the 1200x630 share card → public/og.png:
-// the top of the page (header, intro, both rows of covers), which index.html names by its production URL.
+// `bun scripts/shot.ts [--mocks] [--og] [--port 4101]`, from its own dev server:
+//   shots/<page>-desktop.png (1440x900 viewport), <page>-laptop.png (1280x720), <page>-phone.png (390 wide, full page)
+//   and a fold check: does every game card sit above the fold at common desktop sizes?
+// Pages: the live page (`index`); --mocks adds /mocks/a, /mocks/b, /mocks/c.
+// --og also renders the 1200x630 share card → public/og.png (the live page at 1600x840, scaled down), which index.html
+// names by its production URL.
 import { chromium } from "playwright-core";
 
 const argv = process.argv.slice(2);
 const PORT = argv.includes("--port") ? Number(argv[argv.indexOf("--port") + 1]) : 4101;
-const base = `http://localhost:${PORT}/`;
+const base = `http://localhost:${PORT}`;
+const pages: [string, string][] = [["index", "/"]];
+if (argv.includes("--mocks")) pages.push(["mock-a", "/mocks/a"], ["mock-b", "/mocks/b"], ["mock-c", "/mocks/c"]);
+const CARDS = ".game-link, .menu .item, .grid .entry, .wall .tile:not(.key)";
+
 const server = Bun.spawn(["bun", "server.ts"], { env: { ...process.env, PORT: String(PORT) }, stdout: "ignore", stderr: "inherit" });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/usr/sbin/chromium" });
 try {
   for (let i = 0; i < 50 && !(await fetch(base).then((r) => r.ok).catch(() => false)); i++) await Bun.sleep(200);
-  const shots: [string, number, number][] = [["desktop", 1440, 900], ["phone", 390, 844]];
-  for (const [name, width, height] of shots) {
-    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    page.on("pageerror", (e) => console.error("pageerror", e.message));
-    await page.goto(base, { waitUntil: "networkidle" });
-    await page.evaluate(() => document.querySelectorAll("img").forEach((i) => (i.loading = "eager")));
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: `shots/${name}.png`, fullPage: true });
-    console.log(`shots/${name}.png`);
-    await page.close();
-  }
-  // Every card should sit above the fold on common desktop screens.
-  for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080]] as const) {
-    const page = await browser.newPage({ viewport: { width, height } });
-    await page.goto(base, { waitUntil: "networkidle" });
-    const bottom = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".game-link")].map((e) => e.getBoundingClientRect().bottom)));
-    console.log(`fold ${width}x${height}: last card ends at ${Math.round(bottom)}px ${bottom <= height ? "✓" : `✗ (${Math.round(bottom - height)}px below)`}`);
-    await page.close();
+  for (const [name, path] of pages) {
+    for (const [kind, width, height, full] of [["desktop", 1440, 900, false], ["laptop", 1280, 720, false], ["phone", 390, 844, true]] as const) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      page.on("pageerror", (e) => console.error(`${name} pageerror`, e.message));
+      await page.goto(base + path, { waitUntil: "networkidle" });
+      await page.evaluate(() => document.querySelectorAll("img").forEach((i) => (i.loading = "eager")));
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `shots/${name}-${kind}.png`, fullPage: full });
+      await page.close();
+    }
+    const fold: string[] = [];
+    for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080]] as const) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      await page.goto(base + path, { waitUntil: "networkidle" });
+      const r = await page.evaluate((sel) => {
+        const els = [...document.querySelectorAll(sel)];
+        return { n: els.length, bottom: Math.max(...els.map((e) => e.getBoundingClientRect().bottom)) };
+      }, CARDS);
+      fold.push(r.bottom <= height ? `${width}x${height} ✓` : `${width}x${height} ✗ ${Math.round(r.bottom - height)}px below`);
+      if (r.n !== 8) fold.push(`(${r.n} cards!)`);
+      await page.close();
+    }
+    console.log(`${name.padEnd(7)} shots/${name}-*.png  fold: ${fold.join("  ")}`);
   }
   if (argv.includes("--og")) {
     const page = await browser.newPage({ viewport: { width: 1600, height: 840 }, deviceScaleFactor: 0.75 });
