@@ -32,4 +32,17 @@ flag "-s --stage <stage>" default="prod" help="Alchemy stage: prod, or e.g. live
 flag "-y --yes" help="Deploy without asking to confirm the plan"
 flag "--dry-run" help="Show the plan only, change nothing"
 '''
-run = 'bunx alchemy deploy --stage "$usage_stage" ${usage_yes:+--yes} ${usage_dry_run:+--dry-run}'
+# Alchemy's terminal UI turns on terminal reports (focus, resize: CSI ?2048h) for its last screen and exits ~15 ms
+# later; the terminal's replies land after it stops reading, so the shell echoes "^[[48;…t" and reads the rest as
+# typed input. Keep echo off while it runs (Bun restores this state after raw mode), then drain stray replies.
+shell = "bash -c"
+run = """
+cmd=(bunx alchemy deploy --stage "$usage_stage" ${usage_yes:+--yes} ${usage_dry_run:+--dry-run})
+[ -t 0 ] || exec "${cmd[@]}"
+tty_state=$(stty -g)
+trap 'stty "$tty_state"' EXIT
+stty -echo
+status=0; "${cmd[@]}" || status=$?
+while IFS= read -rs -t 0.25 -n 4096 _; do :; done
+exit $status
+"""
