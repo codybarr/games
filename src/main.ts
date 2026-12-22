@@ -45,5 +45,5 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
     location.href = links[active]!.href;
   }
 });
-// The stage's covers are lazy so the page loads one, not ten; fetch the rest once it has.
+// The stage's covers are lazy so the page loads one, not eleven; fetch the rest once it has.
 addEventListener("load", () => [...backdrop, ...frame].forEach((img) => (img.loading = "eager")));

@@ -21,7 +21,7 @@ on :4100 (pitchfork daemon `site`).
   `data-platform`, `data-blurb`, thumb, number, title, platform tag), and one `<img>` each to `.backdrop` and `.frame`
   in the same position. Renumber, update the count in the meta descriptions, re-render the share card.
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
-  `class="tag mobile"`, both icons and `Desktop + mobile` (Breach, today).
+  `class="tag mobile"`, both icons and `Desktop + mobile` (Breach and Glyph, today).
 - **Above the fold:** on desktop the whole menu must fit the first screen. `mise run shot` prints a fold check at
   1280x720 through 1920x1080; the title size scales with the viewport height and the menu width (`.title` in `styles.css`; the longest name,
   TERRAFORM, sets the width bound). The same check hovers every game and fails if a selected title runs into its tag.
