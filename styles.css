@@ -30,7 +30,7 @@ nav { display: flex; flex-direction: column; justify-content: center; }
 /* Title size follows the viewport height (all games above the fold) and the menu's width: the longest name
    (TERRAFORM, ~6.9em wide when selected at full width) must still clear its platform tag. */
 .menu { container-type: inline-size; }
-.title { font-size: min(clamp(1.9rem, min(4.6vw, 7.4vh), 4.6rem), calc((100cqi - 190px) / 6.9)); line-height: .95; font-weight: 850; font-stretch: 72%; letter-spacing: -.01em; text-transform: uppercase;
+.title { font-size: min(clamp(1.9rem, min(4.6vw, 7.2vh), 4.6rem), calc((100cqi - 190px) / 6.9)); line-height: .95; font-weight: 850; font-stretch: 72%; letter-spacing: -.01em; text-transform: uppercase;
   color: #ffffff38; transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1), font-stretch .3s; transform-origin: left center; white-space: nowrap; }
 .tag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 700 .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); opacity: .7; }
 .tag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; }
