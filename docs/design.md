@@ -11,7 +11,7 @@
 
 - No Stealth - Stealth is a lazy way to timegate a player from the content.
 - No Story - A good story is fun (eg. The Last of Us) - but we're not making movies, we're making games, leave narrative to the JRPG fans.
-- No racing, music/rhythm (DDR), sports, sims, or fighting games (Street Fighter)
+- No racing, tactical, arcade, music/rhythm (DDR), sports, sims, or fighting games (Street Fighter)
 
 ## Progression
 
@@ -29,10 +29,8 @@
 
 ## Items
 - Breakables are fun, make sure there's lots of them.
-- **Rare items change how you play.** They don't just add stats, and they often cost
-  something.
-- **Rares go sideways, not up.** None is simply better than the others, and a lucky drop
-  never skips a boss.
+- **Rare items change how you play.** They don't just add stats.
+- **Rares go sideways, not up.** None is simply better than the others, and a lucky drop never skips a boss.
 - **Items should work together,** and with the game's signature mechanic.
 - **A rare is recognizable the moment it drops,** by its look, sound and feel.
 - **Three ways to get an item:** finding it in the world, rare drops from particular
@@ -48,5 +46,10 @@
   - Dark Cloud
   - Phantasy Star Online
   - Destiny
+  - Death's Door
   - Balatro
+  - Magicka 2
+  - Satisfactory
   - Arc Raiders
+  - Pokemon Arceus
+  - Jade Cocoon 2
