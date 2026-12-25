@@ -1,7 +1,7 @@
 // `bun scripts/shot.ts [--og] [--port 4101]`, from its own dev server:
 //   shots/<page>-desktop.png (1440x900 viewport), <page>-laptop.png (1280x720), <page>-phone.png (390 wide, full page)
-//   and a fold check: does every game in the menu sit above the fold at common desktop sizes, and does each
-//   selected (wider) title clear its platform tag?
+//   and a fold check: does every game in the library sit above the fold at common desktop sizes, and does each
+//   game's name fit the stage when selected?
 // --og also renders the 1200x630 share card → public/og.png (the live page at 1600x840, scaled down), which index.html
 // names by its production URL.
 import { chromium } from "playwright-core";
@@ -36,17 +36,15 @@ try {
         return { n: els.length, bottom: Math.max(...els.map((e) => e.getBoundingClientRect().bottom)) };
       }, CARDS);
       fold.push(r.bottom <= height ? `${width}x${height} ✓` : `${width}x${height} ✗ ${Math.round(r.bottom - height)}px below`);
-      // the selected title widens: it must still clear its platform tag
+      // the selected game's name, set huge on the stage, must fit its column
       for (let i = 1; i <= r.n; i++) {
         await page.hover(`.menu .item:nth-child(${i}) a`);
         await page.waitForTimeout(400);
-        const clash = await page.evaluate((i) => {
-          const li = document.querySelector(`.menu .item:nth-child(${i})`)!;
-          const range = document.createRange();
-          range.selectNodeContents(li.querySelector(".title")!);
-          const gap = li.querySelector(".tag")!.getBoundingClientRect().left - range.getBoundingClientRect().right;
-          return gap < 8 ? `${li.querySelector(".title")!.textContent} hits its tag (${Math.round(gap)}px)` : "";
-        }, i);
+        const clash = await page.evaluate(() => {
+          const name = document.querySelector<HTMLElement>(".stage .name")!;
+          const over = name.scrollWidth - name.clientWidth;
+          return over > 0 ? `${name.textContent} overflows the stage (${over}px)` : "";
+        });
         if (clash) fold.push(`${width}x${height} ✗ ${clash}`);
       }
       if (r.n !== GAMES) fold.push(`(${r.n} cards!)`);

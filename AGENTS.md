@@ -1,7 +1,8 @@
 # games.codybarr.dev
 
-The landing page for all of Cody's browser games, styled as a game's title screen: a menu of huge stacked titles;
-hovering or ↑/↓ selects one, its cover fills the backdrop and a tilted frame, Enter plays it. Each game lives on its own
+The landing page for all of Cody's browser games, styled as a game's title screen: a stage up top (the selected game's
+huge name, genre, blurb and tilted cover) over a library grid of tiles, newest first, each showing its title, genre and
+platform. Hovering or the arrow keys select one, its cover fills the backdrop, Enter plays it. Each game lives on its own
 subdomain (`<slug>.codybarr.dev`).
 
 Stack: plain HTML/CSS plus one small script, bundled by bun. `mise run start|stop|status|build|shot|deploy`; dev server
@@ -17,14 +18,18 @@ on :4100 (pitchfork daemon `site`).
 | `docs/design.md` | the design principles every game follows (what to make, and what never to make) |
 | `public/` | copied as is: `og.png` (share card), `fonts/` (Archivo, JetBrains Mono; SIL OFL) |
 
-- **Add a game:** in `index.html` add an `<li class="item">` to `.menu` (copy one: `--accent-i` colour, URL, `data-genre`,
-  `data-platform`, `data-blurb`, thumb, number, title, platform tag), and one `<img>` each to `.backdrop` and `.frame`
-  in the same position. Renumber, update the count in the meta descriptions, re-render the share card.
+- **Add a game:** newest goes first. In `index.html` add an `<li class="item on">` at the top of `.menu` (copy one:
+  `--accent-i` colour, URL, `data-genre`, `data-platform`, `data-blurb`, thumb, number, title, `.genre`, platform tag)
+  and take `on` off the old first; add one `<img class="on">` at the top of `.backdrop` and of `.frame` (move `on`,
+  `fetchpriority` and `loading="lazy"` accordingly). Its number is its release order (the next one up, nothing else
+  renumbers). Copy its name, genre, blurb and URL into the stage's static `.info` and its accent onto `<body>`
+  (no-JS default), update the count in the meta descriptions and `GAMES` in `scripts/shot.ts`, re-render the share card.
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
   `class="tag mobile"`, both icons and `Desktop + mobile` (Breach and Glyph, today).
-- **Above the fold:** on desktop the whole menu must fit the first screen. `mise run shot` prints a fold check at
-  1280x720 through 1920x1080; the title size scales with the viewport height and the menu width (`.title` in `styles.css`; the longest name,
-  TERRAFORM, sets the width bound). The same check hovers every game and fails if a selected title runs into its tag.
+- **Above the fold:** on desktop the whole library must fit the first screen. `mise run shot` prints a fold check at
+  1280x720 through 1920x1080. The grid wraps (tile width in `.menu`), so each ~7-8 games add a row; when that stops
+  fitting, shrink the tiles or the stage. The same check selects every game and fails if its name overflows the stage
+  (`.name` scales with the column; the longest name, TERRAFORM, sets the bound).
 - **Look at it:** `mise run shot` → `shots/index-{desktop,laptop,phone}.png`; `--og` re-renders `public/og.png`.
 - **Fonts:** self-hosted in `public/fonts/`, declared in an inline `<style>` because bun's CSS bundler would base64 them
   into `styles.css`. Give a changed font file a new name: `/fonts/*` is cached for a year.
