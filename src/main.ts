@@ -55,5 +55,5 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
   }
 });
 tintFavicon(items[0]!.style.getPropertyValue("--accent-i").trim());
-// The stage's covers are lazy so the page loads one, not thirteen; fetch the rest once it has.
+// The stage's covers are lazy so the page loads one, not twelve; fetch the rest once it has.
 addEventListener("load", () => [...backdrop, ...frame].forEach((img) => (img.loading = "eager")));

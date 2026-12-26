@@ -10,7 +10,7 @@ const argv = process.argv.slice(2);
 const PORT = argv.includes("--port") ? Number(argv[argv.indexOf("--port") + 1]) : 4101;
 const base = `http://localhost:${PORT}`;
 const pages: [string, string][] = [["index", "/"]];
-const GAMES = 13; // cards every page must show
+const GAMES = 12; // cards every page must show
 const CARDS = ".menu .item";
 
 const server = Bun.spawn(["bun", "server.ts"], { env: { ...process.env, PORT: String(PORT) }, stdout: "ignore", stderr: "inherit" });
