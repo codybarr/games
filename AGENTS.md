@@ -13,6 +13,7 @@ on :4100 (pitchfork daemon `site`).
 | `index.html` | the whole page; the game list is static markup (works without JS, readable by crawlers) |
 | `styles.css` | all styling; `@font-face` is inline in `index.html` instead (see below) |
 | `src/main.ts` | selection, cover swap, caption, keyboard; reads everything from the markup |
+| `src/arrange.ts`, `scripts/order.ts` | arrange mode (dev only): drag the tiles at `localhost:4100/?arrange`, Save rewrites the order into `index.html` |
 | `assets/covers/<slug>.webp` | 1200x630 covers (usually the game's own share image) |
 | `assets/favicon.svg` | the menu in miniature (cursor on a bright line); `src/main.ts` recolours `#7df5a6` to the selected game's accent. `assets/apple-touch-icon.png` is the same at 180 px, square and borderless (iOS rounds it) |
 | `docs/design.md` | the design principles every game follows (what to make, and what never to make) |
@@ -24,6 +25,9 @@ on :4100 (pitchfork daemon `site`).
   `fetchpriority` and `loading="lazy"` accordingly). Its number is its release order (the next one up, nothing else
   renumbers). Copy its name, genre, blurb and URL into the stage's static `.info` and its accent onto `<body>`
   (no-JS default), update the count in the meta descriptions and `GAMES` in `scripts/shot.ts`, re-render the share card.
+- **Reorder:** `mise run start`, open `http://localhost:4100/?arrange`, drag tiles (or click one + Shift+←/→), Save.
+  The dev server rewrites `index.html` (menu, covers, numbers counting down from the top, no-JS stage); re-render
+  the share card after. Saving only answers localhost; the built site ships just the one-line loader, which 404s.
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
   `class="tag mobile"`, both icons and `Desktop + mobile` (Breach and Glyph, today).
 - **Above the fold:** on desktop the whole library must fit the first screen. `mise run shot` prints a fold check at

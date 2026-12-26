@@ -57,3 +57,9 @@ window.addEventListener("keydown", (e: KeyboardEvent) => {
 tintFavicon(items[0]!.style.getPropertyValue("--accent-i").trim());
 // The stage's covers are lazy so the page loads one, not twelve; fetch the rest once it has.
 addEventListener("load", () => [...backdrop, ...frame].forEach((img) => (img.loading = "eager")));
+
+// Arrange mode, dev server only (/?arrange): the dev server serves this script; the built site has none, so this 404s there.
+if (new URLSearchParams(location.search).has("arrange")) {
+  const url = "/__dev/arrange.js";
+  import(/* @vite-ignore */ url).catch(() => console.warn("arrange mode needs the dev server (mise run start)"));
+}
