@@ -27,7 +27,7 @@ on :4100 (pitchfork daemon `site`).
   (no-JS default), update the count in the meta descriptions and `GAMES` in `scripts/shot.ts`, re-render the share card.
 - **Reorder:** `mise run start`, open `http://localhost:4100/?arrange`, drag tiles (or click one + Shift+←/→), Save.
   The dev server rewrites `index.html` (menu, covers, numbers counting down from the top, no-JS stage); re-render
-  the share card after. Saving only answers localhost; the built site ships just the one-line loader, which 404s.
+  the share card after. Saving only answers localhost and Tailscale peers (not the LAN); the built site ships just the one-line loader, which 404s.
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
   `class="tag mobile"`, both icons and `Desktop + mobile` (Breach and Glyph, today).
 - **Above the fold:** on desktop the whole library must fit the first screen. `mise run shot` prints a fold check at
