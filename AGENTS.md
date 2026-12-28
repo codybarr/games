@@ -29,7 +29,7 @@ on :4100 (pitchfork daemon `site`).
   The dev server rewrites `index.html` (menu, covers, numbers counting down from the top, no-JS stage); re-render
   the share card after. Saving only answers localhost and Tailscale peers (not the LAN); the built site ships just the one-line loader, which 404s.
 - **Platform tag:** every game says where it plays: `Desktop only` by default; a game that is good on a phone gets
-  `class="tag mobile"`, both icons and `Desktop + mobile` (Breach and Glyph, today).
+  `class="tag mobile"`, both icons and `Desktop + mobile` (Tempest, Breach and Glyph, today).
 - **Above the fold:** on desktop the whole library must fit the first screen. `mise run shot` prints a fold check at
   1280x720 through 1920x1080. The grid wraps (tile width in `.menu`), so each ~7-8 games add a row; when that stops
   fitting, shrink the tiles or the stage. The same check selects every game and fails if its name overflows the stage

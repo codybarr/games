@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Thirteen indie browser games by Cody Barr, from deckbuilders and looter shooters to survival sandboxes and fantasy strategy.">
+  <meta name="description" content="Fourteen indie browser games by Cody Barr, from deckbuilders and looter shooters to survival sandboxes and fantasy strategy.">
   <meta name="theme-color" content="#0b0b0c">
   <title>Game Library — Cody Barr</title>
   <link rel="canonical" href="https://games.codybarr.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Game Library — Cody Barr">
-  <meta property="og:description" content="Thirteen indie browser games, from deckbuilders and looter shooters to survival sandboxes and fantasy strategy.">
+  <meta property="og:description" content="Fourteen indie browser games, from deckbuilders and looter shooters to survival sandboxes and fantasy strategy.">
   <meta property="og:url" content="https://games.codybarr.dev/">
   <meta property="og:image" content="https://games.codybarr.dev/og.png">
   <meta property="og:image:width" content="1200">
@@ -25,9 +25,10 @@
   </style>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body style="--accent: #f9b347">
+<body style="--accent: #ffe14d">
   <div class="backdrop" aria-hidden="true">
-    <img class="on" src="assets/covers/flight.webp" alt="">
+    <img class="on" src="assets/covers/tempest.webp" alt="">
+    <img src="assets/covers/flight.webp" alt="" loading="lazy">
     <img src="assets/covers/wild.webp" alt="" loading="lazy">
     <img src="assets/covers/hack.webp" alt="" loading="lazy">
     <img src="assets/covers/breach.webp" alt="" loading="lazy">
@@ -47,7 +48,16 @@
     <nav aria-labelledby="library">
       <h2 class="label" id="library">Library <span>Newest first</span></h2>
       <ol class="menu" reversed>
-        <li class="item on" style="--accent-i: #f9b347">
+        <li class="item on" style="--accent-i: #ffe14d">
+          <a href="https://tempest.codybarr.dev/" data-genre="Horde Action RPG" data-platform="Desktop + mobile" data-blurb="Walk through the elements to weave a spell, then unleash the storm on the horde." aria-describedby="tempest-plat">
+            <img class="thumb" src="assets/covers/tempest.webp" width="1200" height="630" alt="" loading="lazy">
+            <span class="num">14</span>
+            <span class="title" aria-label="Tempest">Tempest</span>
+            <span class="genre">Horde Action RPG</span>
+            <span class="tag mobile" id="tempest-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.2"/><path d="M7 12.2h2"/></svg><span class="plat">Desktop + mobile</span></span>
+          </a>
+        </li>
+        <li class="item" style="--accent-i: #f9b347">
           <a href="https://flight.codybarr.dev/" data-genre="Exosuit Shooter" data-platform="Desktop only" data-blurb="Strap into an exosuit and dive, boost and fight across a canyon wilderness." aria-describedby="flight-plat">
             <img class="thumb" src="assets/covers/flight.webp" width="1200" height="630" alt="" loading="lazy">
             <span class="num">13</span>
@@ -168,13 +178,14 @@
     </nav>
     <section class="stage" aria-label="Selected game" aria-live="polite">
       <div class="info">
-        <span class="kicker">Exosuit Shooter · Desktop only</span>
-        <p class="name">Flight</p>
-        <p class="blurb">Strap into an exosuit and dive, boost and fight across a canyon wilderness.</p>
-        <a class="press" href="https://flight.codybarr.dev/" tabindex="-1">Play <kbd>Enter</kbd></a>
+        <span class="kicker">Horde Action RPG · Desktop + mobile</span>
+        <p class="name">Tempest</p>
+        <p class="blurb">Walk through the elements to weave a spell, then unleash the storm on the horde.</p>
+        <a class="press" href="https://tempest.codybarr.dev/" tabindex="-1">Play <kbd>Enter</kbd></a>
       </div>
       <div class="frame">
-        <img class="on" src="assets/covers/flight.webp" width="1200" height="630" alt="" fetchpriority="high">
+        <img class="on" src="assets/covers/tempest.webp" width="1200" height="630" alt="" fetchpriority="high">
+        <img src="assets/covers/flight.webp" width="1200" height="630" alt="" loading="lazy">
         <img src="assets/covers/wild.webp" width="1200" height="630" alt="" loading="lazy">
         <img src="assets/covers/hack.webp" width="1200" height="630" alt="" loading="lazy">
         <img src="assets/covers/breach.webp" width="1200" height="630" alt="" loading="lazy">
